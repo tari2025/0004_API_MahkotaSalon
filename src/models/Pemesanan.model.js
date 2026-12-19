@@ -1,11 +1,26 @@
+
 const { pool } = require('../config/database');
 
 const Pemesanan = {
 
+    // =========================
+    // RIWAYAT PEMESANAN
+    // =========================
     async findAll(idUser) {
         const result = await pool.query(
-            `SELECT p.*, j.tanggal,
-                    j.jam_mulai, j.jam_selesai
+            `SELECT
+                p.id_pemesanan,
+                p.kode_pemesanan,
+                p.id_user,
+                p.id_jadwal,
+                j.tanggal,
+                j.jam_mulai,
+                j.jam_selesai,
+                p.status,
+                p.total_harga,
+                p.catatan,
+                p.created_at,
+                p.updated_at
              FROM pemesanan p
              JOIN jadwal j
                 ON p.id_jadwal = j.id_jadwal
@@ -17,10 +32,24 @@ const Pemesanan = {
         return result.rows;
     },
 
+    // =========================
+    // DETAIL BERDASARKAN UUID
+    // =========================
     async findById(idUser, idPemesanan) {
         const result = await pool.query(
-            `SELECT p.*, j.tanggal,
-                    j.jam_mulai, j.jam_selesai
+            `SELECT
+                p.id_pemesanan,
+                p.kode_pemesanan,
+                p.id_user,
+                p.id_jadwal,
+                j.tanggal,
+                j.jam_mulai,
+                j.jam_selesai,
+                p.status,
+                p.total_harga,
+                p.catatan,
+                p.created_at,
+                p.updated_at
              FROM pemesanan p
              JOIN jadwal j
                 ON p.id_jadwal = j.id_jadwal
@@ -32,10 +61,24 @@ const Pemesanan = {
         return result.rows[0];
     },
 
+    // =========================
+    // DETAIL BERDASARKAN KODE
+    // =========================
     async findByKode(idUser, kode) {
         const result = await pool.query(
-            `SELECT p.*, j.tanggal,
-                    j.jam_mulai, j.jam_selesai
+            `SELECT
+                p.id_pemesanan,
+                p.kode_pemesanan,
+                p.id_user,
+                p.id_jadwal,
+                j.tanggal,
+                j.jam_mulai,
+                j.jam_selesai,
+                p.status,
+                p.total_harga,
+                p.catatan,
+                p.created_at,
+                p.updated_at
              FROM pemesanan p
              JOIN jadwal j
                 ON p.id_jadwal = j.id_jadwal
