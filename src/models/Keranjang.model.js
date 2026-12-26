@@ -31,18 +31,18 @@ const Keranjang = {
     },
 
     async create(idUser, idLayanan, idJadwal, db = pool) {
-        const result = await db.query(
-            `INSERT INTO keranjang
-             (id_user, id_layanan, id_jadwal)
-             VALUES ($1, $2, $3)
-             ON CONFLICT (id_user, id_layanan)
-             DO NOTHING
-             RETURNING *`,
-            [idUser, idLayanan, idJadwal]
-        );
+    const result = await db.query(
+        `INSERT INTO keranjang
+         (id_user, id_layanan, id_jadwal)
+         VALUES ($1, $2, $3)
+         ON CONFLICT (id_user, id_layanan, id_jadwal)
+         DO NOTHING
+         RETURNING *`,
+        [idUser, idLayanan, idJadwal]
+    );
 
-        return result.rows[0];
-    },
+    return result.rows[0];
+},
 
     async remove(idUser, idKeranjang, db = pool) {
         const result = await db.query(

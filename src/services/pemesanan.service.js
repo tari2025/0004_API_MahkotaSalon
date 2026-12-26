@@ -275,8 +275,23 @@ const pemesananService = {
     },
 
     async getAll(idUser) {
-        return Pemesanan.findAll(idUser);
-    },
+    const daftarPesanan = await Pemesanan.findAll(idUser);
+
+    return Promise.all(
+        daftarPesanan.map(async (pesanan) => {
+            const detail =
+                await DetailPemesanan.findByPemesanan(
+                    idUser,
+                    pesanan.id_pemesanan
+                );
+
+            return {
+                ...pesanan,
+                detail
+            };
+        })
+    );
+},
 
     async getById(idUser, idPemesanan) {
         const pesanan = await Pemesanan.findById(
