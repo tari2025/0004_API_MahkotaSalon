@@ -182,27 +182,37 @@ const pemesananService = {
 
             const kelompok = new Map();
 
-            for (const item of items) {
+for (const item of items) {
 
-                if (!item.id_jadwal) {
-                    gagal(
-                        'Semua layanan harus memiliki jadwal'
-                    );
-                }
+    if (!item.id_jadwal) {
+        gagal(
+            'Semua layanan harus memiliki jadwal'
+        );
+    }
 
-                if (!kelompok.has(item.id_jadwal)) {
-                    kelompok.set(item.id_jadwal, []);
-                }
+    if (!kelompok.has(item.id_jadwal)) {
+        kelompok.set(item.id_jadwal, []);
+    }
 
-                kelompok.get(item.id_jadwal).push(item);
-            }
+    kelompok.get(item.id_jadwal).push(item);
+}
 
-            const idsJadwal = [...kelompok.keys()].sort();
+const idsJadwal = [...kelompok.keys()].sort();
 
-            const jadwalMap = await kunciJadwal(
-                client,
-                idsJadwal
-            );
+// Validasi satu checkout satu jadwal
+if (idsJadwal.length > 1) {
+    gagal(
+        'Satu checkout hanya boleh memiliki satu jadwal',
+        400
+    );
+}
+
+const jadwalMap = await kunciJadwal(
+    client,
+    idsJadwal
+);
+
+            
 
             // Periksa semua jadwal sebelum membuat pesanan.
             for (const idJadwal of idsJadwal) {
