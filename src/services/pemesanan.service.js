@@ -199,13 +199,6 @@ for (const item of items) {
 
 const idsJadwal = [...kelompok.keys()].sort();
 
-// Validasi satu checkout satu jadwal
-if (idsJadwal.length > 1) {
-    gagal(
-        'Satu checkout hanya boleh memiliki satu jadwal',
-        400
-    );
-}
 
 const jadwalMap = await kunciJadwal(
     client,
