@@ -87,20 +87,7 @@ const keranjangService = {
             if (!jadwal.tersedia || jadwal.kuota <= 0) {
                 gagal('Jadwal sudah penuh', 409);
             }
-            const jadwalKeranjang = await client.query(
-    `SELECT id_jadwal FROM keranjang
-     WHERE id_user = $1
-     AND id_jadwal IS DISTINCT FROM $2
-     LIMIT 1`,
-    [idUser, idJadwal]
-);
-
-if (jadwalKeranjang.rowCount > 0) {
-    gagal(
-        'Pilih jadwal yang sama dengan layanan di keranjang',
-        400
-    );
-}
+           
 
             const item = await Keranjang.create(
                 idUser,
