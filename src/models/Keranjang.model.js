@@ -3,32 +3,33 @@ const { pool } = require('../config/database');
 const Keranjang = {
 
     async findAll(idUser) {
-        const result = await pool.query(
-            `SELECT k.id_keranjang,
-                    k.id_user,
-                    k.id_jadwal,
-                    l.id_layanan,
-                    l.nama_layanan,
-                    l.harga,
-                    l.gambar,
-                    l.deskripsi,
-                    j.tanggal,
-                    j.jam_mulai,
-                    j.jam_selesai,
-                    j.kuota,
-                    j.tersedia
-             FROM keranjang k
-             JOIN layanan l
-                ON k.id_layanan = l.id_layanan
-             LEFT JOIN jadwal j
-                ON k.id_jadwal = j.id_jadwal
-             WHERE k.id_user = $1
-             ORDER BY k.created_at`,
-            [idUser]
-        );
+    const result = await pool.query(
+        `SELECT k.id_keranjang,
+                k.id_user,
+                k.id_jadwal,
+                l.id_layanan,
+                l.nama_layanan,
+                l.harga,
+                l.gambar,
+                l.deskripsi,
+                TO_CHAR(j.tanggal, 'YYYY-MM-DD') AS tanggal,
+                j.jam_mulai,
+                j.jam_selesai,
+                j.kuota,
+                j.tersedia
+         FROM keranjang k
+         JOIN layanan l
+            ON k.id_layanan = l.id_layanan
+         LEFT JOIN jadwal j
+            ON k.id_jadwal = j.id_jadwal
+         WHERE k.id_user = $1
+         ORDER BY k.created_at`,
+        [idUser]
+    );
 
-        return result.rows;
-    },
+    return result.rows;
+},
+          
 
     async create(idUser, idLayanan, idJadwal, db = pool) {
     const result = await db.query(
